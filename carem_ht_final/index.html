@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CARE.M CRM</title>
+  <meta name="theme-color" content="#0b0b0b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CARE.M" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="icon" href="/icons/favicon.ico" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/icons/icon-192.png" alt="CARE.M logo" />
+        <div>
+          <h1>CARE.M</h1>
+          <p>Customer Relationship, Engagement &amp; Management</p>
+        </div>
+      </div>
+      <button id="installBtn" class="ghost hidden">Install App</button>
+    </header>
+
+    <section class="card ht-access">
+      <h2>HT RC Summary</h2>
+      <p class="muted">Masukkan HT Code untuk lihat total target, collection, Actual RC dan Forecast RC.</p>
+      <div class="search-row">
+        <input id="htCode" placeholder="Enter HT Code e.g. HT002076" autocomplete="off" />
+        <button id="loadHtBtn" class="primary">Load My Summary</button>
+      </div>
+    </section>
+
+    <section id="summaryCards" class="kpi-grid"></section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="search">Search Customer</button>
+      <button class="tab" data-tab="today">Today Follow-Up</button>
+      <button class="tab" data-tab="history">History</button>
+    </nav>
+
+    <main>
+      <section id="search" class="panel active">
+        <div class="card">
+          <h2>Find Customer</h2>
+          <p class="muted">Masukkan Order Number sahaja. Customer data akan auto tarik dari raw data bulan semasa.</p>
+          <div class="search-row">
+            <input id="orderNo" placeholder="Order Number" inputmode="numeric" />
+            <button id="findBtn" class="primary">Find</button>
+          </div>
+        </div>
+
+        <div id="customerCard" class="card hidden"></div>
+
+        <form id="followUpForm" class="card hidden">
+          <h2>Update Follow-Up</h2>
+          <div class="grid">
+            <div class="field">
+              <label>Follow-Up Method</label>
+              <select id="method" required>
+                <option value="">Select</option>
+                <option>Call</option>
+                <option>WhatsApp</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Contact Status</label>
+              <select id="contactStatus" required>
+                <option value="">Select</option>
+                <option>Answered</option>
+                <option>No Answer</option>
+                <option>Rejected Call</option>
+                <option>Wrong Number</option>
+                <option>Number Not Active</option>
+                <option>Replied WhatsApp</option>
+                <option>No Reply WhatsApp</option>
+                <option>Uncontactable by WA and Call</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Payment Commitment</label>
+              <select id="commitment" required>
+                <option value="">Select</option>
+                <option>Fully Paid</option>
+                <option>Partial Pay</option>
+                <option>Promise To Pay</option>
+                <option>Partial Pay + Promise To Pay</option>
+                <option>Unable To Pay</option>
+                <option>Refuse To Pay</option>
+                <option>Need Follow-Up</option>
+                <option>Need Manager Assist</option>
+              </select>
+            </div>
+            <div class="field amount-field" id="paidAmountWrap">
+              <label>Forecast Paid Amount</label>
+              <input id="forecastPaidAmount" type="number" min="0" step="0.01" placeholder="Only for partial pay" />
+            </div>
+            <div class="field amount-field" id="promiseAmountWrap">
+              <label>Promise Amount</label>
+              <input id="promiseAmount" type="number" min="0" step="0.01" placeholder="Promise only, not forecast" />
+            </div>
+            <div class="field date-field" id="promiseDateWrap">
+              <label>Promise Payment Date</label>
+              <input id="promisePaymentDate" type="date" />
+            </div>
+            <div class="field date-field">
+              <label>Next Follow-Up Date</label>
+              <input id="nextFollowUpDate" type="date" />
+            </div>
+            <div class="field wide">
+              <label>Remarks</label>
+              <textarea id="remarks" rows="3" placeholder="Example: Customer promise to pay after salary"></textarea>
+            </div>
+          </div>
+          <div class="notice" id="ruleNotice">Actual RC ikut raw data sahaja. Forecast hanya kira payment yang sudah dibayar tapi belum verified.</div>
+          <button class="primary" type="submit">Save Follow-Up</button>
+        </form>
+      </section>
+
+      <section id="today" class="panel">
+        <div class="card">
+          <h2>My Follow-Up Today</h2>
+          <p class="muted">Shows Due Today and Overdue based on Next Follow-Up Date.</p>
+          <button id="loadTodayBtn" class="primary">Load List</button>
+        </div>
+        <div id="todayList" class="list"></div>
+      </section>
+
+      <section id="history" class="panel">
+        <div class="card">
+          <h2>Customer History</h2>
+          <p class="muted">History follow-up disimpan 12 bulan dan kekal walaupun customer bertukar HT.</p>
+          <div class="search-row">
+            <input id="historyOrderNo" placeholder="Order Number" inputmode="numeric" />
+            <button id="loadHistoryBtn" class="primary">Load History</button>
+          </div>
+        </div>
+        <div id="historyList" class="timeline"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

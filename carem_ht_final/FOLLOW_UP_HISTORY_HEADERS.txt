@@ -1,0 +1,1 @@
+Timestamp	Month	Order Number	Customer Name	Contact Number	HT Code	HT Name	HTM / Group	Current HT Code	Follow-Up Method	Contact Status	Payment Commitment	Raw Target	Raw Collection	Raw Balance	Actual RC %	Forecast Paid Amount	Promise Amount	Promise Payment Date	Next Follow-Up Date	Remarks
